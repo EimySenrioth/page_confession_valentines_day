@@ -1,0 +1,277 @@
+/* --- CHAOTIC BACKDROP STYLES (RETRO TVs + HEARTS + GLASS) --- */
+
+.side-tv-wrapper {
+    position: fixed;
+    width: 380px;
+    height: 280px;
+    z-index: 1;
+    /* Behind content */
+    pointer-events: none;
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s ease, filter 0.5s ease;
+    opacity: 0;
+    perspective: 1500px;
+    filter: blur(5px);
+}
+
+/* Base placements for 5 TVs */
+.tv-0 {
+    left: -400px;
+    top: 20%;
+}
+
+.tv-1 {
+    right: -400px;
+    top: 40%;
+}
+
+.tv-2 {
+    left: -400px;
+    top: 60%;
+}
+
+.tv-3 {
+    right: -400px;
+    top: 80%;
+}
+
+.tv-4 {
+    left: -400px;
+    top: 45%;
+    width: 450px;
+    height: 320px;
+    z-index: 2;
+}
+
+/* Background overlap */
+
+/* Visibility & Position Classes */
+.side-tv-visible.tv-0 {
+    left: 2%;
+    opacity: 0.6;
+    filter: blur(0px);
+    transform: translateY(-50%) rotateY(20deg) rotateX(10deg);
+}
+
+.side-tv-visible.tv-1 {
+    right: 5%;
+    opacity: 0.5;
+    filter: blur(1px);
+    transform: translateY(-50%) rotateY(-25deg) rotateX(-5deg);
+}
+
+.side-tv-visible.tv-2 {
+    left: 8%;
+    opacity: 0.55;
+    filter: blur(0px);
+    transform: translateY(-50%) rotateY(15deg) rotateX(15deg);
+}
+
+.side-tv-visible.tv-3 {
+    right: 10%;
+    opacity: 0.6;
+    filter: blur(0px);
+    transform: translateY(-50%) rotateY(-10deg) rotateX(-10deg);
+}
+
+.side-tv-visible.tv-4 {
+    left: 15%;
+    opacity: 0.45;
+    filter: blur(2px);
+    transform: translateY(-50%) rotateY(5deg) rotateZ(10deg);
+}
+
+/* RETRO TV FRAME */
+.tv-bezel {
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 1),
+        10px 10px 30px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(176, 38, 255, 0.15);
+    border: 4px solid #2a2a2a;
+    position: relative;
+    overflow: visible;
+    padding: 15px 35px 15px 15px;
+}
+
+.tv-bezel::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 15px;
+    bottom: 15px;
+    width: 20px;
+    background: linear-gradient(to bottom,
+            #222 5%, #333 5%, #333 10%, #222 10%,
+            #222 25%, #b026ff 40%, #00f3ff 60%, #222 75%);
+    border-radius: 4px;
+}
+
+.tv-screen {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #111;
+}
+
+.tv-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+    background-size: 100% 4px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.side-tv-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.1) brightness(0.9) hue-rotate(250deg);
+}
+
+/* NEON FRAME */
+.neon-frame {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    border: 1px solid var(--neon-purple);
+    box-shadow: 0 0 15px var(--neon-purple), inset 0 0 15px var(--neon-purple);
+    filter: blur(1px);
+    opacity: 0.5;
+    border-radius: 20px;
+    animation: tv-glow 4s infinite alternate;
+}
+
+@keyframes tv-glow {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 0.7;
+    }
+}
+
+/* FLOATING HEARTS & GLITCH BOXES */
+.manifesto-particle-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    /* Behind TVs */
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.manifesto-active .manifesto-particle-container {
+    opacity: 1;
+}
+
+.heart-particle {
+    position: absolute;
+    color: var(--neon-red);
+    font-size: 20px;
+    animation: particle-rise 5s linear infinite;
+    opacity: 0.6;
+}
+
+.glitch-box {
+    position: absolute;
+    border: 1px solid var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.1);
+    animation: glitch-box-anim 0.5s infinite step-end;
+}
+
+@keyframes particle-rise {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    80% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes glitch-box-anim {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.1);
+    }
+}
+
+/* BROKEN GLASS OVERLAY */
+.broken-glass-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100px 100px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    clip-path: polygon(0% 0%, 40% 0%, 50% 30%, 60% 0%, 100% 0%,
+            100% 50%, 70% 60%, 100% 100%, 0% 100%,
+            20% 60%, 0% 40%);
+}
+
+.broken-glass-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 20px);
+}
+
+.manifesto-active .broken-glass-overlay {
+    opacity: 0.4;
+}
+
+/* Ensure background TVs are visible through manifesto */
+.manifesto-active #manifesto {
+    background: rgba(5, 5, 5, 0.3) !important;
+    transition: background 0.8s ease;
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SYSTEM ERROR: LOVE NOT FOUND?</title>
+    <meta name="description" content="¿Quieres ser mi novio? Una propuesta digital." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Scanline Overlay -->
+        <div class="scanlines"></div>
+        <div class="noise"></div>
+
+        <!-- GLOBAL HEADER -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">SYSTEM_FAILURE</div>
+                <button id="btn-no" class="cyber-btn ghost-red small-btn">
+                    <span class="btn-text">REJECT_PROCESS</span>
+                    <div class="btn-glitch"></div>
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <div class="hero-content">
+                <!-- Phone Component -->
+                <div class="phone-container">
+                    <div class="phone-bezel">
+                        <div class="phone-screen">
+                            <video id="hero-video" playsinline muted loop>
+                                <source src="/animacion.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="screen-glare"></div>
+                        </div>
+                        <div class="phone-chin"></div>
+                    </div>
+                </div>
+
+                <!-- Overlay Elements (Text, Popups) -->
+                <div class="hero-overlay-ui">
+                    <!-- Glitch Title -->
+                    <h1 class="glitch-title" data-text="¿QUIERES SER MI NOVIO?">
+                        ¿QUIERES SER MI NOVIO?
+                    </h1>
+
+                    <!-- System Popups -->
+                    <div class="system-popup p1">
+                        <div class="popup-header">
+                            <span>SYSTEM_ALERT</span>
+                            <span class="close-btn">x</span>
+                        </div>
+                        <div class="popup-body">
+                            Subject: Heart_Connection<br>
+                            Status: UNSTABLE
+                        </div>
+                    </div>
+
+                    <div class="system-popup p2">
+                        <div class="popup-header">
+                            <span>CRITICAL_ERROR</span>
+                            <span class="close-btn">x</span>
+                        </div>
+                        <div class="popup-body">
+                            WARNING: Feelings overflow detected.<br>
+                            Proceed?
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>SCROLL TO INITIALIZE</span>
+                <div class="arrow">↓</div>
+            </div>
+        </section>
+
+        <!-- MANIFESTO SECTION -->
+        <section id="manifesto" class="cyber-section">
+            <div class="container">
+                <h2 class="section-title"> > SYSTEM_LOG: MANIFIESTO</h2>
+                <p class="terminal-text">
+                    Buscando conexión estable... [██████████] 100%<br><br>
+                    No es un error del sistema. Es una feature.<br>
+                    He hackeado este servidor solo para decirte esto:<br>
+                    Eres el glitch más bonito de mi realidad.
+                </p>
+            </div>
+        </section>
+
+        <!-- WHY ME SECTION -->
+        <section id="why-me" class="cyber-section grid-bg">
+            <div class="container">
+                <h2 class="section-title"> > WHY_ME.EXE</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="card-header">module_01</div>
+                        <div class="card-body">
+                            <h3>Player 2 Ready</h3>
+                            <p>Siempre te cubriré la espalda en el juego y en la vida.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-header">module_02</div>
+                        <div class="card-body">
+                            <h3>Unlimited Snacks</h3>
+                            <p>Suministro infinito de comida y cariño.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-header">module_03</div>
+                        <div class="card-body">
+                            <h3>Debug Expert</h3>
+                            <p>Escucharé tus problemas hasta encontrar la solución.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- I LOVE YOU SECTION -->
+        <section id="love-you" class="cyber-section center-focus">
+            <div class="hologram-container">
+                <h2 class="mega-glitch" data-text="I LOVE YOU">I LOVE YOU</h2>
+                <p class="subtitle">SYSTEM OVERRIDE: ACCEPTED</p>
+            </div>
+
+            <div class="cta-container">
+                <button id="btn-yes" class="cyber-btn ghost-cyan">
+                    <span class="btn-text">YES_CONFIRM</span>
+                    <div class="btn-glitch"></div>
+                </button>
+                <!-- Reject button moved to header -->
+            </div>
+        </section>
+
+        <!-- MEMORIAL CONTAINER -->
+        <div id="memorial-container" class="hidden"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
